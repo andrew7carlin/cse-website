@@ -31,8 +31,47 @@ import heroKingOfTheDesert from '../assets/blog/king-of-the-desert-classic/hero-
 import heroKingmanHQ from '../assets/about/kingman-headquarters.webp';
 import heroAvidKingman from '../assets/portfolio/commercial/Avid Hotel_Kingman AZ_2.webp';
 import heroHighDesertHyundai from '../assets/portfolio/commercial/High Desert Hyundai_Kingman AZ_4.webp';
+import heroFireAndIceArena from '../assets/portfolio/commercial/Fire and Ice Arena_Phoenix AZ.webp';
 
 export const posts = [
+    {
+        slug: 'fire-and-ice-arena-phoenix',
+        title: 'How We Built the Outside of the New Fire & Ice Arena in North Phoenix',
+        seoTitle: 'How We Built the Fire & Ice Arena in Phoenix',
+        seoDescription:
+            "Canyon State built the roof, the EIFS, the weatherproofing and more on the new Fire & Ice Arena in North Phoenix. Here's how it went, including the curveballs.",
+        excerpt:
+            "The new Fire & Ice Arena on Bronco Butte Trail in North Phoenix is hard to miss, and our crews built the outside of it. Here's how it went, the good parts and the curveballs too.",
+        date: '2026-12-02',
+        author: 'Canyon State Enterprises',
+        heroImage: heroFireAndIceArena,
+        // Keeps the arena in frame on wide screens and phones.
+        heroPosition: '45% 50%',
+        heroImageAlt:
+            'Aerial view of the Fire & Ice Arena in North Phoenix, Arizona: a large building with teal, light blue and yellow EIFS walls, a hotel going up next door and desert mountains behind.',
+        readingTime: '5 min read',
+        category: 'Project Spotlight',
+        contentLoader: () => import('../content/blog/fire-and-ice-arena-phoenix.jsx'),
+        // Mirrors the visible FAQ section in the article (FAQPage JSON-LD).
+        faq: [
+            {
+                q: 'Who built the outside of the Fire & Ice Arena in Phoenix?',
+                a: 'Canyon Building & Design was the general contractor. Canyon State Enterprises built the TPO roof, the weatherproofing, the EIFS, the stucco and stone prep, and the metal coping, soffits and trim.',
+            },
+            {
+                q: 'Where is the Fire & Ice Arena?',
+                a: "It's on Bronco Butte Trail in North Phoenix, Arizona, next to a new hotel.",
+            },
+            {
+                q: 'When was the work done?',
+                a: 'Canyon State started on the roof in the winter of 2026, finished the EIFS color on September 21, 2026, and wrapped up our last work on the building in November 2026.',
+            },
+            {
+                q: 'Does Canyon State work in Phoenix?',
+                a: 'Yes. Canyon State is a multi-trade contractor headquartered in Kingman, with crews working across the Phoenix area. We self-perform roofing, EIFS and stucco, heating and air, masonry and metals on commercial remodels and new buildings across Arizona, Nevada, Utah, Colorado and New Mexico.',
+            },
+        ],
+    },
     {
         slug: 'high-desert-hyundai-kingman',
         title: "The New High Desert Hyundai in Kingman Is Done. Here's How We Built It.",
