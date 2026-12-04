@@ -4,8 +4,6 @@ import styles from './LeadershipSection.module.css';
 // Leadership photos
 import kevenOtt from '../../assets/leadership/Kevin-Ott.webp';
 import joeJuelfs from '../../assets/leadership/Joe-Juelfs.webp';
-import jessicaGonzalez from '../../assets/leadership/Jessica-Gonzalez.webp';
-import anthonyGonzalez from '../../assets/leadership/Anthony-Gonzalez.webp';
 import patCarlin from '../../assets/leadership/Pat-Carlin.webp';
 import cameronOtt from '../../assets/leadership/Cameron-Ott.webp';
 import steveSampson from '../../assets/leadership/Steve-Samson.webp';
@@ -25,8 +23,6 @@ import copperBg from '../../assets/leadership/copper-bg.webp';
 const leaders = [
     { name: 'Kevin Ott', title: 'Owner', photo: kevenOtt },
     { name: 'Joe Juelfs', title: 'Owner', photo: joeJuelfs },
-    { name: 'Jessica Gonzalez', title: 'Owner - Stucco', photo: jessicaGonzalez },
-    { name: 'Anthony Gonzalez', title: 'Owner - Stucco', photo: anthonyGonzalez },
     { name: 'Pat Carlin', title: 'Chief Operating Officer', photo: patCarlin },
     { name: 'Cameron Ott', title: 'Commercial Manager', photo: cameronOtt },
     { name: 'Steve Sampson', title: 'Director of Roofing, Mohave County', photo: steveSampson },

@@ -58,7 +58,7 @@
     letter-spacing: 0.05em;
 }
 
-/* Force owners into exactly 2 columns: Kevin|Joe on row 1, Jessica|Anthony on row 2 */
+/* Owners in 2 columns: Kevin | Joe */
 .ownersLevel .gridContainer {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 340px));
