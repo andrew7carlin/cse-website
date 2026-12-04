@@ -72,8 +72,8 @@ const About = () => {
         },
         {
             year: "2025",
-            title: "Three Moves in One Year",
-            description: "Merged stucco operations with Gonzalez Wall Systems, opened a second Kingman expansion, and acquired Kingman Quality Plumbing.",
+            title: "Two Moves in One Year",
+            description: "Opened a second Kingman expansion and acquired Kingman Quality Plumbing.",
             image: timeline2025
         }
     ];
