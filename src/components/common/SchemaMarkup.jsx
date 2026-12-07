@@ -62,7 +62,7 @@ const SchemaMarkup = () => {
         "telephone": "+1-928-757-9003",
         "email": "office@canyonstateaz.com",
         "priceRange": "$$",
-        "openingHours": "Mo-Fr 08:00-17:00",
+        "openingHours": "Mo-Fr 07:00-17:00",
         "contactPoint": [
             {
                 "@type": "ContactPoint",
@@ -98,7 +98,7 @@ const SchemaMarkup = () => {
                 "@type": "HomeAndConstructionBusiness",
                 "name": "Corporate Headquarters",
                 "telephone": "+1-928-757-9003",
-                "openingHours": "Mo-Fr 08:00-17:00",
+                "openingHours": "Mo-Fr 07:00-17:00",
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "2959 Rhoades Ave",
