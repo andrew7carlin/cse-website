@@ -85,6 +85,18 @@ export const tradeContent = {
       'In the desert, an HVAC system is not a convenience, it is the thing standing between you and a 115-degree afternoon. Canyon State Heating & Cooling carries its own Arizona ROC license (328713) and brings the same self-perform discipline to mechanical work that the rest of the company brings to the building envelope. That matters on a commercial building where the roof and the rooftop units have to work together: one company that understands both will not leave you with a leak around a curb or a unit that was never sized for the load. Installs, repairs, and maintenance, all from one accountable team.',
     process:
       'Canyon State Heating & Cooling sizes every system to the actual load, not a rule of thumb, because an oversized or undersized unit costs you comfort and money for years. We install or replace with attention to ductwork, airflow, and refrigerant charge, then verify the system performs before we leave. For maintenance clients, we catch the small failures before they become a no-cooling call in the middle of July. Straightforward diagnoses, fair pricing, and work that holds up to a desert summer.',
+    // Short Q&A block (AEO). Built only from facts already on this page;
+    // rendered as visible questions plus matching FAQPage JSON-LD.
+    faq: [
+      {
+        q: 'Is Canyon State licensed for HVAC work?',
+        a: 'Yes. Canyon State Heating & Cooling holds its own Arizona ROC license, 328713.',
+      },
+      {
+        q: 'Where does Canyon State do HVAC work?',
+        a: 'Across Arizona, Nevada, Utah, Colorado, and New Mexico, for homes and businesses.',
+      },
+    ],
   },
   plumbing: {
     scope:
