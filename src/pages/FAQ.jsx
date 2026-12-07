@@ -43,8 +43,8 @@ const categories = [
                 a: 'Absolutely. We offer single-trade roof repairs, emergency leak response, coating applications, and complete tear-off/replacement projects. Our crews are certified applicators for Carlisle, GAF, Certainteed, Firestone, and other leading manufacturers.',
             },
             {
-                q: 'Do you offer warranties?',
-                a: 'Yes. Our crews are certified applicators for Carlisle, GAF, CertainTeed, Firestone, and other leading manufacturers, so the systems we install can carry those manufacturers\' warranties, and the crew that installs your work is the crew that answers warranty calls. Ask your estimator for the warranty terms on your project.',
+                q: 'Do you warranty your work?',
+                a: 'Yes. We give our own in-house warranty on our work, and the products we install also carry the manufacturer\'s warranty. The crew that installs your work is the crew that answers warranty calls, within one business day. Ask your estimator for the warranty terms on your project.',
             },
             {
                 q: 'Do you work as a subcontractor for general contractors?',
