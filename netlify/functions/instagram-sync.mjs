@@ -7,9 +7,11 @@
  * section reads that list through /.netlify/functions/instagram-feed.
  *
  * Environment variables (set in Netlify, never committed):
- *   INSTAGRAM_ACCESS_TOKEN   Long-lived token for the company account. Only
- *                            used the first time; after that the renewed
- *                            token kept in Netlify Blobs is used.
+ *   INSTAGRAM_ACCESS_TOKEN   Long-lived token (Instagram API with Instagram
+ *                            Login) for the company account. Used the first
+ *                            time; after that the renewed token kept in
+ *                            Netlify Blobs is used, until a different token
+ *                            is set here. Needs the Functions scope.
  *   BUNNY_STORAGE_ZONE       Storage zone name behind the CDN below.
  *   BUNNY_STORAGE_PASSWORD   Storage zone password (FTP & API access).
  *   BUNNY_STORAGE_HOST       Optional, defaults to storage.bunnycdn.com.
@@ -19,6 +21,7 @@
  * showing it. With no list at all, the section shows its photo collage.
  */
 
+import { createHash } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
 export const config = { schedule: '@hourly' };
@@ -36,20 +39,35 @@ const CAPTION_MAX = 160;
 
 const log = (...args) => console.log('[instagram-sync]', ...args);
 
+// Fingerprint of the token set in Netlify, so a new token pasted there later
+// replaces the renewed one kept in Blobs. The token itself is never logged.
+const fingerprint = (value) => createHash('sha256').update(value).digest('hex');
+
 const getToken = async (store) => {
-    const saved = await store.get('token', { type: 'json' });
-    const token = saved?.token || process.env.INSTAGRAM_ACCESS_TOKEN;
+    const envToken = process.env.INSTAGRAM_ACCESS_TOKEN;
+    let saved = await store.get('token', { type: 'json' });
+    if (envToken && saved && saved.seed !== fingerprint(envToken)) {
+        log('new token set in Netlify, using it');
+        saved = null;
+    }
+    const token = saved?.token || envToken;
     if (!token) return null;
 
     const age = saved?.renewedAt ? Date.now() - Date.parse(saved.renewedAt) : Infinity;
     if (age < TOKEN_RENEW_MS) return token;
 
     try {
+        // Instagram API with Instagram Login: long-lived tokens (60 days) are
+        // renewed with ig_refresh_token once they are at least 24 hours old.
         const url = `${GRAPH}/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`;
         const res = await fetch(url);
         const body = await res.json();
         if (res.ok && body.access_token) {
-            await store.setJSON('token', { token: body.access_token, renewedAt: new Date().toISOString() });
+            await store.setJSON('token', {
+                token: body.access_token,
+                renewedAt: new Date().toISOString(),
+                seed: envToken ? fingerprint(envToken) : saved?.seed,
+            });
             log('token renewed');
             return body.access_token;
         }
