@@ -19,7 +19,7 @@ export const tradeContent = {
     scope:
       'Canyon State self-performs the full range of commercial and residential roofing across the Southwest. On flat and low-slope commercial decks we install single-ply TPO, PVC, and EPDM membranes, built-up and modified bitumen, and spray polyurethane foam with reflective coatings. On steep-slope and residential work we handle concrete and clay tile, standing-seam and exposed-fastener metal, and architectural asphalt shingle. We also take on reroofs, tear-offs, leak diagnosis, and restoration coatings that add years to an aging assembly. Every system is detailed for the conditions it actually has to survive, from monsoon-driven wind and water to sustained desert UV and thermal cycling.',
     why:
-      'Roofing is where Canyon State started, and it still sets the standard for everything else we do. Because we self-perform instead of brokering the work to a rotating cast of subcontractors, the crew that bids your roof is the crew that installs it and the crew that warranties it. That continuity matters most on the details that fail first: flashings, penetrations, crickets, and terminations. Our roots trace back to A-2-Z Roofing Supply in 1987, and that history shows up as relationships with the manufacturers whose systems we install, faster approvals from inspectors who know our work, and warranty calls we can answer the same day.',
+      'Roofing is where Canyon State started, and it still sets the standard for everything else we do. Because we self-perform instead of brokering the work to a rotating cast of subcontractors, the crew that bids your roof is the crew that installs it and the crew that warranties it. That continuity matters most on the details that fail first: flashings, penetrations, crickets, and terminations. Our roots trace back to A-2-Z Roofing Supply in 1987, and that history shows up as relationships with the manufacturers whose systems we install, faster approvals from inspectors who know our work, and warranty calls answered within one business day.',
     process:
       'Every Canyon State roof starts with a real assessment, not a sales pitch. We inspect the existing assembly, identify the failure points, and specify a system matched to the building, the budget, and the climate. Then our own crews install it, our own supervisors check it, and we document the work for the warranty. If a question comes up after completion, you call the company that did the work, not a subcontractor who has already moved on to the next job.',
     // Short Q&A block (AEO). Built only from facts already on this page;
@@ -85,6 +85,18 @@ export const tradeContent = {
       'In the desert, an HVAC system is not a convenience, it is the thing standing between you and a 115-degree afternoon. Canyon State Heating & Cooling carries its own Arizona ROC license (328713) and brings the same self-perform discipline to mechanical work that the rest of the company brings to the building envelope. That matters on a commercial building where the roof and the rooftop units have to work together: one company that understands both will not leave you with a leak around a curb or a unit that was never sized for the load. Installs, repairs, and maintenance, all from one accountable team.',
     process:
       'Canyon State Heating & Cooling sizes every system to the actual load, not a rule of thumb, because an oversized or undersized unit costs you comfort and money for years. We install or replace with attention to ductwork, airflow, and refrigerant charge, then verify the system performs before we leave. For maintenance clients, we catch the small failures before they become a no-cooling call in the middle of July. Straightforward diagnoses, fair pricing, and work that holds up to a desert summer.',
+    // Short Q&A block (AEO). Built only from facts already on this page;
+    // rendered as visible questions plus matching FAQPage JSON-LD.
+    faq: [
+      {
+        q: 'Is Canyon State licensed for HVAC work?',
+        a: 'Yes. Canyon State Heating & Cooling holds its own Arizona ROC license, 328713.',
+      },
+      {
+        q: 'Where does Canyon State do HVAC work?',
+        a: 'Across Arizona, Nevada, Utah, Colorado, and New Mexico, for homes and businesses.',
+      },
+    ],
   },
   plumbing: {
     scope:

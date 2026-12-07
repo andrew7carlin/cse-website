@@ -82,7 +82,7 @@ const About = () => {
         <div className="about-page">
             <SEO
                 title="About Canyon State | Southwest Construction Experts"
-                description="Learn about Canyon State, a trusted multi-trade construction company serving Arizona, Nevada, Utah, and Colorado with quality craftsmanship."
+                description="Learn about Canyon State, a trusted multi-trade construction company serving Arizona, Nevada, Utah, Colorado, and New Mexico with quality craftsmanship."
                 canonical="https://canyonstateaz.com/about"
             />
             {/* AboutPage JSON-LD (Aug 2026 SEO spec) — references the sitewide
@@ -97,7 +97,7 @@ const About = () => {
                         url: 'https://canyonstateaz.com/about',
                         name: 'About Canyon State',
                         description:
-                            'Learn about Canyon State, a trusted construction, roofing, and restoration company serving Arizona, Nevada, Utah, and Colorado.',
+                            'Learn about Canyon State, a trusted construction, roofing, and restoration company serving Arizona, Nevada, Utah, Colorado, and New Mexico.',
                         mainEntity: { '@id': 'https://canyonstateaz.com/#organization' },
                         publisher: { '@id': 'https://canyonstateaz.com/#organization' },
                         inLanguage: 'en-US',
@@ -184,7 +184,7 @@ const About = () => {
                 <div className="container">
                     <div className={styles.timelineHeader}>
                         <h2>Our Journey</h2>
-                        <p>Nearly two decades of building the Southwest, one project at a time.</p>
+                        <p>More than 25 years of building the Southwest, one project at a time.</p>
                     </div>
                     <Timeline events={timelineEvents} />
                 </div>
