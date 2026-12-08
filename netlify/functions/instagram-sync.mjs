@@ -7,11 +7,21 @@
  * section reads that list through /.netlify/functions/instagram-feed.
  *
  * Environment variables (set in Netlify, never committed):
- *   INSTAGRAM_ACCESS_TOKEN   Long-lived token (Instagram API with Instagram
- *                            Login) for the company account. Used the first
- *                            time; after that the renewed token kept in
- *                            Netlify Blobs is used, until a different token
- *                            is set here. Needs the Functions scope.
+ *   INSTAGRAM_ACCESS_TOKEN   Token for the company account. Needs the
+ *                            Functions scope. Two kinds work:
+ *                            - EAA... (Instagram API with Facebook Login, the
+ *                              only option for new Meta apps): posts are read
+ *                              through graph.facebook.com and the token is
+ *                              used as set, with no renewal.
+ *                            - IG... (Instagram API with Instagram Login):
+ *                              read through graph.instagram.com and renewed
+ *                              weekly, the renewed copy kept in Netlify Blobs
+ *                              until a different token is set here.
+ *   INSTAGRAM_ACCOUNT_ID     Optional, EAA tokens only. The Instagram
+ *                            business account ID. When missing, the sync
+ *                            looks it up from the token once and keeps it.
+ *   INSTAGRAM_USERNAME       Optional, defaults to canyonstateenterprises.
+ *                            Picks the account when the token reaches several.
  *   BUNNY_STORAGE_ZONE       Storage zone name behind the CDN below.
  *   BUNNY_STORAGE_PASSWORD   Storage zone password (FTP & API access).
  *   BUNNY_STORAGE_HOST       Optional, defaults to storage.bunnycdn.com.
@@ -27,6 +37,10 @@ import { getStore } from '@netlify/blobs';
 export const config = { schedule: '@hourly' };
 
 const GRAPH = 'https://graph.instagram.com';
+// Instagram API with Facebook Login. v26.0 was released July 2026; Meta keeps
+// each version for about two years.
+const FB_GRAPH = 'https://graph.facebook.com/v26.0';
+const DEFAULT_USERNAME = 'canyonstateenterprises';
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
 const POST_LIMIT = 12;
 const FOLDER = 'instagram';
@@ -43,8 +57,14 @@ const log = (...args) => console.log('[instagram-sync]', ...args);
 // replaces the renewed one kept in Blobs. The token itself is never logged.
 const fingerprint = (value) => createHash('sha256').update(value).digest('hex');
 
+// EAA tokens come from Facebook Login and can't be read by graph.instagram.com.
+const isFacebookToken = (token) => !/^IG/.test(token);
+
 const getToken = async (store) => {
     const envToken = process.env.INSTAGRAM_ACCESS_TOKEN;
+    // Facebook Login tokens are used exactly as set: the Instagram-only
+    // renewal doesn't apply to them.
+    if (envToken && isFacebookToken(envToken)) return envToken;
     let saved = await store.get('token', { type: 'json' });
     if (envToken && saved && saved.seed !== fingerprint(envToken)) {
         log('new token set in Netlify, using it');
@@ -76,6 +96,61 @@ const getToken = async (store) => {
         log('token renew error', err.message);
     }
     return token;
+};
+
+const graphGet = async (url, token) => {
+    const sep = url.includes('?') ? '&' : '?';
+    const res = await fetch(`${url}${sep}access_token=${encodeURIComponent(token)}`);
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        const err = new Error(`${res.status} ${body?.error?.message || ''}`.trim());
+        err.code = body?.error?.code;
+        throw err;
+    }
+    return body;
+};
+
+// Find the Instagram business account an EAA token reaches. A Page token
+// answers on /me; a user token lists its Pages on /me/accounts.
+const findAccountId = async (store, token) => {
+    if (process.env.INSTAGRAM_ACCOUNT_ID) return process.env.INSTAGRAM_ACCOUNT_ID;
+    const seed = fingerprint(token);
+    const saved = await store.get('account', { type: 'json' });
+    if (saved?.id && saved.seed === seed) return saved.id;
+
+    const wanted = (process.env.INSTAGRAM_USERNAME || DEFAULT_USERNAME).toLowerCase();
+    const field = 'instagram_business_account{id,username}';
+    let found = [];
+    try {
+        const me = await graphGet(`${FB_GRAPH}/me?fields=${field}`, token);
+        if (me.instagram_business_account) found = [me.instagram_business_account];
+    } catch {
+        // Not a Page token; try the Pages this user manages.
+    }
+    if (!found.length) {
+        const pages = await graphGet(`${FB_GRAPH}/me/accounts?fields=${field}&limit=100`, token);
+        found = (pages.data || []).map((p) => p.instagram_business_account).filter(Boolean);
+    }
+
+    const account = found.find((a) => String(a.username).toLowerCase() === wanted)
+        || (found.length === 1 ? found[0] : null);
+    if (!account) {
+        throw new Error(found.length
+            ? `token reaches ${found.length} Instagram accounts and none is ${wanted}; set INSTAGRAM_USERNAME or INSTAGRAM_ACCOUNT_ID`
+            : 'no Instagram business account linked to a Facebook Page on this token');
+    }
+    await store.setJSON('account', { id: account.id, username: account.username, seed });
+    log('using Instagram account', account.username);
+    return account.id;
+};
+
+const readPosts = async (store, token) => {
+    const query = `fields=${FIELDS}&limit=${POST_LIMIT}`;
+    if (!isFacebookToken(token)) {
+        return (await graphGet(`${GRAPH}/me/media?${query}`, token)).data || [];
+    }
+    const id = await findAccountId(store, token);
+    return (await graphGet(`${FB_GRAPH}/${id}/media?${query}`, token)).data || [];
 };
 
 const shortCaption = (caption) => {
@@ -132,11 +207,11 @@ export default async () => {
 
     let posts;
     try {
-        const res = await fetch(`${GRAPH}/me/media?fields=${FIELDS}&limit=${POST_LIMIT}&access_token=${encodeURIComponent(token)}`);
-        const body = await res.json();
-        if (!res.ok) throw new Error(`${res.status} ${body?.error?.message || ''}`);
-        posts = body.data || [];
+        posts = await readPosts(store, token);
     } catch (err) {
+        if (err.code === 190) {
+            log('token expired or revoked: generate a new one and paste it into INSTAGRAM_ACCESS_TOKEN');
+        }
         log('could not read Instagram, keeping last list:', err.message);
         return;
     }
