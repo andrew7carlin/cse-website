@@ -24,7 +24,7 @@ export const locations = [
     // Local-context copy (used in About This Office section). Speaks to
     // building conditions and code realities specific to this market.
     localContext:
-      'Mohave County construction has its own rhythm: high desert temperature swings, monsoon-driven moisture intrusion, and a building-department culture that rewards crews who actually live here. Our Kingman team has built relationships with every major inspector, supplier, and engineer in the county over 25+ years — which means fewer surprises, faster approvals, and warranty work that we can be on-site for the same day.',
+      'Mohave County construction has its own rhythm: high desert temperature swings, monsoon-driven moisture intrusion, and a building-department culture that rewards crews who actually live here. Our Kingman team has built relationships with every major inspector, supplier, and engineer in the county over 25+ years, which means fewer surprises, faster approvals, and warranty calls answered within one business day.',
     // Project IDs that anchor real local proof. Pulled from
     // src/data/projects.js commercialProjects[] — IDs must match.
     featuredProjects: ['krmc-medical-main', 'hualapai-mountain-campus', 'jimmy-johns-kingman'],

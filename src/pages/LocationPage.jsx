@@ -111,7 +111,7 @@ const LocationPage = () => {
                 latitude: 35.1896,
                 longitude: -114.0529,
               },
-              openingHours: 'Mo-Fr 08:00-17:00',
+              openingHours: 'Mo-Fr 07:00-17:00',
             }),
             areaServed: (loc.schemaAreaServed || loc.coverage).map((name) => ({
               '@type': 'City',

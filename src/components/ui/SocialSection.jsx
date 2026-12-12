@@ -1,4 +1,6 @@
+import { useEffect, useRef, useState } from 'react';
 import styles from './SocialSection.module.css';
+import InstagramPlayer from './InstagramPlayer';
 
 // Import logo for watermark
 import logoTan from '../../assets/logos/logo-tan.png';
@@ -8,9 +10,43 @@ import img1 from '../../assets/portfolio/commercial/Aloft Hotel_Ashville NC.webp
 import img2 from '../../assets/portfolio/residential/Canyon_Palms_Kingman.webp';
 import img3 from '../../assets/trades/chilis.webp';
 
+const INSTAGRAM_URL = 'https://www.instagram.com/canyonstateenterprises/';
+const FEED_URL = '/.netlify/functions/instagram-feed';
+
 const SocialSection = () => {
+    const sectionRef = useRef(null);
+    const [posts, setPosts] = useState([]);
+
+    // Load the Instagram feed only when the section is close to the screen,
+    // so it costs nothing for visitors who never scroll this far. Until it
+    // loads, or if it is empty or fails, the photo collage shows instead.
+    useEffect(() => {
+        const node = sectionRef.current;
+        if (!node || typeof IntersectionObserver === 'undefined') return undefined;
+
+        let cancelled = false;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (!entries.some((e) => e.isIntersecting)) return;
+                observer.disconnect();
+                fetch(FEED_URL)
+                    .then((res) => (res.ok ? res.json() : null))
+                    .then((feed) => {
+                        if (!cancelled && Array.isArray(feed?.items)) setPosts(feed.items);
+                    })
+                    .catch(() => {});
+            },
+            { rootMargin: '400px 0px' }
+        );
+        observer.observe(node);
+        return () => {
+            cancelled = true;
+            observer.disconnect();
+        };
+    }, []);
+
     return (
-        <section className={styles.section}>
+        <section className={styles.section} ref={sectionRef}>
             {/* Watermark Logo — width/height match intrinsic source (426×169) so
                 the browser reserves aspect-ratio space before paint. CSS in
                 .watermark img drives the actual rendered size (450px / 550px). */}
@@ -47,7 +83,7 @@ const SocialSection = () => {
                             </svg>
                         </a>
                         <a
-                            href="https://www.instagram.com/canyonstateenterprises/"
+                            href={INSTAGRAM_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={styles.socialIcon}
@@ -60,19 +96,24 @@ const SocialSection = () => {
                     </div>
                 </div>
 
-                {/* Right Photo Collage */}
-                <div className={styles.collage}>
-                    <div className={styles.accentBlock}></div>
-                    <div className={styles.photoMain}>
-                        <img src={img1} alt="Canyon State project" loading="lazy" />
+                {/* Right side: newest Instagram posts, or the photo collage
+                    until the feed loads (and in the prerendered page). */}
+                {posts.length > 0 ? (
+                    <InstagramPlayer items={posts} profileUrl={INSTAGRAM_URL} />
+                ) : (
+                    <div className={styles.collage}>
+                        <div className={styles.accentBlock}></div>
+                        <div className={styles.photoMain}>
+                            <img src={img1} alt="Canyon State project" loading="lazy" />
+                        </div>
+                        <div className={styles.photoSecondary}>
+                            <img src={img2} alt="Canyon State project" loading="lazy" />
+                        </div>
+                        <div className={styles.photoTertiary}>
+                            <img src={img3} alt="Canyon State project" loading="lazy" />
+                        </div>
                     </div>
-                    <div className={styles.photoSecondary}>
-                        <img src={img2} alt="Canyon State project" loading="lazy" />
-                    </div>
-                    <div className={styles.photoTertiary}>
-                        <img src={img3} alt="Canyon State project" loading="lazy" />
-                    </div>
-                </div>
+                )}
             </div>
         </section>
     );

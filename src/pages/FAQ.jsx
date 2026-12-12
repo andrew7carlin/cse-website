@@ -43,8 +43,8 @@ const categories = [
                 a: 'Absolutely. We offer single-trade roof repairs, emergency leak response, coating applications, and complete tear-off/replacement projects. Our crews are certified applicators for Carlisle, GAF, Certainteed, Firestone, and other leading manufacturers.',
             },
             {
-                q: 'Do you offer warranties?',
-                a: 'Yes. Our crews are certified applicators for Carlisle, GAF, CertainTeed, Firestone, and other leading manufacturers, so the systems we install can carry those manufacturers\' warranties, and the crew that installs your work is the crew that answers warranty calls. Ask your estimator for the warranty terms on your project.',
+                q: 'Do you warranty your work?',
+                a: 'Yes. We give our own in-house warranty on our work, and the products we install also carry the manufacturer\'s warranty. The crew that installs your work is the crew that answers warranty calls, within one business day. Ask your estimator for the warranty terms on your project.',
             },
             {
                 q: 'Do you work as a subcontractor for general contractors?',
@@ -77,8 +77,8 @@ const categories = [
         label: 'Getting Started',
         questions: [
             {
-                q: 'How do I request a quote?',
-                a: 'The fastest way is to fill out our Contact form with as much detail as possible (location, scope, timeline, project type). Our estimating department typically responds within 1 to 2 business days.',
+                q: 'How do I get a quote?',
+                a: 'Request a quote through our Contact form with as much detail as you can (location, scope, timeline, project type). A real person from the office closest to you replies within one business day. Need an answer sooner? Call (928) 757-9003.',
             },
             {
                 q: 'Do you give free estimates?',
@@ -214,12 +214,18 @@ const FAQ = () => {
                 className={`${styles.body} reveal ${bodyVisible ? 'visible' : ''}`}
             >
                 <div className={styles.container}>
-                    <h2 className={styles.categoryHeading}>{categories[activeCategory].label}</h2>
-                    <div className={styles.accordionList}>
-                        {categories[activeCategory].questions.map((item, i) => (
-                            <FAQItem key={i} q={item.q} a={item.a} />
-                        ))}
-                    </div>
+                    {/* Every tab's answers stay in the page HTML (AEO); only the
+                        active tab is shown, the rest are hidden until picked. */}
+                    {categories.map((cat, c) => (
+                        <div key={cat.label} hidden={activeCategory !== c}>
+                            <h2 className={styles.categoryHeading}>{cat.label}</h2>
+                            <div className={styles.accordionList}>
+                                {cat.questions.map((item, i) => (
+                                    <FAQItem key={i} q={item.q} a={item.a} />
+                                ))}
+                            </div>
+                        </div>
+                    ))}
 
                     {/* ── CTA Card ── */}
                     <div className={styles.cta}>
