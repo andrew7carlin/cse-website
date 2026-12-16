@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { loadProjectAssets } from '../utils/assetLoader';
-import { buildProjectCopy } from '../utils/projectCopy';
+import { buildProjectCopy, isGeneralContractorProject } from '../utils/projectCopy';
 import SEO from '../components/common/SEO';
 import FeaturedProjectDetail from '../components/ui/FeaturedProjectDetail';
 
@@ -41,7 +41,7 @@ export default function ProjectDetail() {
     <div style={{ background: '#000', minHeight: '100vh' }}>
       <SEO
         title={seoTitle}
-        description={`${project.title}, a Canyon State Enterprises ${project.trade ? project.trade + ' ' : ''}project in ${project.location}. View project photos and details.`}
+        description={project.seoDescription || `${project.title}, a Canyon State Enterprises ${project.trade ? project.trade + ' ' : ''}project in ${project.location}. View project photos and details.`}
         canonical={`https://canyonstateaz.com/portfolio/${project.id}`}
       />
 
@@ -154,7 +154,7 @@ export default function ProjectDetail() {
               {project.trade && (
                 <div>
                   <p style={{ fontSize: '0.75rem', color: '#b87333', fontWeight: 700, textTransform: 'uppercase',
-                    letterSpacing: '0.2em', marginBottom: '0.5rem' }}>Trade</p>
+                    letterSpacing: '0.2em', marginBottom: '0.5rem' }}>{isGeneralContractorProject(project) ? 'Role' : 'Trade'}</p>
                   <p style={{ fontSize: '1rem', color: '#d1d5db', margin: 0 }}>{project.trade}</p>
                 </div>
               )}

@@ -10,6 +10,11 @@ export const loadProjectAssets = () => {
     featured: project.featured ?? false,
     seoDescription: project.seoDescription ?? '',
     blurb: project.blurb ?? '',
+    // Optional overrides for the generated "About" copy on project pages
+    // (see src/utils/projectCopy.js), for jobs where Canyon State's role was
+    // more than one self-performed trade, e.g. general contractor.
+    aboutLead: project.aboutLead ?? '',
+    scope: project.scope ?? '',
     videos: project.videos ?? [],
     cover: project.src ?? null,
     // Optional CSS object-position for the featured hero crop, e.g. 'center top'.
