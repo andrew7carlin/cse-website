@@ -49,6 +49,13 @@ export function projectCategoryLabel(category) {
   return CATEGORY[category]?.label || 'Construction';
 }
 
+// A project whose trade names general contracting (e.g. "General Contractor"
+// or "Developer & General Contractor") gets role-based wording instead of the
+// "self-performed the ... scope" wording, which would misstate the job.
+export function isGeneralContractorProject(project) {
+  return /general contract/i.test(project?.trade || '');
+}
+
 /**
  * Build the "About This Project" paragraph + a factual details list.
  * @returns {{ heading: string, overview: string, details: Array<{label:string,value:string}> }}
@@ -66,16 +73,26 @@ export function buildProjectCopy(project) {
     ? 'In the Southwest that means systems detailed for intense sun, heat, and monsoon weather, not a template borrowed from a milder climate.'
     : `Canyon State has delivered this kind of work across the Southwest and into ${stateName}.`;
 
-  const overview =
-    `${project.title} is a ${catLabel.toLowerCase()} project in ${project.location} where Canyon State self-performed the ${tradeLower} scope. ` +
-    `${demands} ` +
-    `Because Canyon State self-performs its trades in house instead of brokering them to outside subcontractors, the same crew that bid the work installed it and stands behind it. ` +
-    `${closing}`;
+  const isGC = isGeneralContractorProject(project);
+
+  // Optional per-project opening sentence (project.aboutLead) for jobs where
+  // we know Canyon State's role, so the page says exactly that.
+  const lead = project.aboutLead
+    || `${project.title} is a ${catLabel.toLowerCase()} project in ${project.location} where Canyon State self-performed the ${tradeLower} scope.`;
+
+  const accountability = isGC
+    ? 'As general contractor, Canyon State ran the job and coordinated the trades on it, so one team was accountable for the whole build.'
+    : 'Because Canyon State self-performs its trades in house instead of brokering them to outside subcontractors, the same crew that bid the work installed it and stands behind it.';
+
+  const overview = `${lead} ${demands} ${accountability} ${closing}`;
 
   const details = [
     { label: 'Location', value: project.location },
     { label: 'Project Type', value: catLabel },
-    project.trade ? { label: 'Trade Self-Performed', value: project.trade } : null,
+    project.trade
+      ? { label: isGC ? "Canyon State's Role" : 'Trade Self-Performed', value: project.trade }
+      : null,
+    project.scope ? { label: 'Work Included', value: project.scope } : null,
     { label: 'Region', value: SOUTHWEST.has(abbrev) ? `${stateName} (Southwest)` : stateName },
   ].filter(Boolean);
 

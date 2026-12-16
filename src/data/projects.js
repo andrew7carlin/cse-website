@@ -366,14 +366,29 @@ export const residentialProjects = [
   { id: 'northpoint-custom-home', name: 'Northpoint Custom Home', location: 'Lake Havasu City, AZ', category: 'custom-home', trade: 'Roofing', src: northpointCustomHome },
   { id: 'ranch-model-kingman', name: 'Ranch Model', location: 'Kingman, AZ', category: 'model-home', trade: 'Roofing', src: ranchModelKingman },
   { id: 'town-home-bullhead', name: 'Town Home', location: 'Bullhead City, AZ', category: 'development', trade: 'Roofing & Stucco', src: townHomeBullhead },
-  { id: 'canyon-palms-kingman', name: 'Canyon Palms Development', location: 'Kingman, AZ', category: 'development', trade: 'Roofing & Stucco', src: canyonPalms2 },
+  {
+    id: 'canyon-palms-kingman', name: 'Canyon Palms Development', location: 'Kingman, AZ', category: 'development',
+    trade: 'Developer & General Contractor', src: canyonPalms2,
+    aboutLead: 'Canyon Palms is a development in Kingman, AZ where Canyon State developed the land and was the general contractor on all of it.',
+    seoDescription: 'Canyon State developed the land at Canyon Palms in Kingman, AZ and was the general contractor on all of it. View project photos and details.',
+  },
   { id: 'century-complete-pahrump', name: 'Century Complete Development', location: 'Pahrump, NV', category: 'development', trade: 'Roofing & Stucco', src: centuryCompleteParhrump },
   { id: 'northpoint-community', name: 'Northpoint Community', location: 'Lake Havasu City, AZ', category: 'development', trade: 'Roofing & Stucco', src: northpointCommunity },
   { id: 'custom-home-scottsdale', name: 'Custom Home', location: 'Scottsdale, AZ', category: 'custom-home', trade: 'Roofing & Stucco', src: customHomeScottsdale },
   { id: 'reroof-kingman', name: 'Reroof', location: 'Kingman, AZ', category: 'custom-home', trade: 'Roofing', src: reroofKingman },
   { id: 'veterans-villas-kingman', name: 'Veterans Villas', location: 'Kingman, AZ', category: 'development', trade: 'Roofing & Stucco', src: veteransVillasKingman },
-  { id: 'rv-garage-kingman', name: 'RV Garage', location: 'Kingman, AZ', category: 'custom-home', trade: 'Roofing & Stucco', src: rvGarageKingman },
-  { id: 'custom-garage-kingman', name: 'Custom Garage', location: 'Kingman, AZ', category: 'custom-home', trade: 'Roofing & Stucco', src: customGarageKingman },
+  {
+    id: 'rv-garage-kingman', name: 'RV Garage', location: 'Kingman, AZ', category: 'custom-home',
+    trade: 'General Contractor', scope: 'Stone, HVAC, roofing and stucco', src: rvGarageKingman,
+    aboutLead: 'RV Garage is a custom project in Kingman, AZ where Canyon State was the general contractor, and the work included the stone, HVAC, roofing and stucco.',
+    seoDescription: 'Canyon State was the general contractor on this RV garage in Kingman, AZ, including the stone, HVAC, roofing and stucco. View project photos and details.',
+  },
+  {
+    id: 'custom-garage-kingman', name: 'Custom Garage', location: 'Kingman, AZ', category: 'custom-home',
+    trade: 'General Contractor', scope: 'Stone, HVAC, roofing and stucco', src: customGarageKingman,
+    aboutLead: 'Custom Garage is a custom project in Kingman, AZ where Canyon State was the general contractor, and the work included the stone, HVAC, roofing and stucco.',
+    seoDescription: 'Canyon State was the general contractor on this custom garage in Kingman, AZ, including the stone, HVAC, roofing and stucco. View project photos and details.',
+  },
 ];
 
 export const allProjects = [...commercialProjects, ...residentialProjects];
