@@ -64,7 +64,7 @@ export const posts = [
             },
             {
                 q: 'When was the work done?',
-                a: 'Canyon State started on the roof in the winter of 2026, finished the EIFS color on September 21, 2026, and wrapped up our last work on the building in November 2026.',
+                a: 'Canyon State started on the roof in the winter of 2026, finished the EIFS color on September 21, 2026, and finished the metal panels on the front canopy on December 15, 2026.',
             },
             {
                 q: 'Does Canyon State work in Phoenix?',

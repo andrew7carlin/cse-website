@@ -7,7 +7,7 @@
  *
  * Source material: the Fire and Ice Arena - PHX job folder in SharePoint
  * (Canyon Building & Design): proposal, job progress sheet and pay sheets,
- * plus the crew's daily logs in Project Platinum (July to November 2026).
+ * plus the crew's daily logs in Project Platinum (July to December 2026).
  * Photos are the August 2026 drone shots from the brand kit. The owner is
  * left unnamed and there are no dollar figures, same as the Avid and High
  * Desert Hyundai posts. The FAQ below is mirrored in src/data/blog.js (faq)
@@ -31,8 +31,8 @@ const FireAndIceArenaPost = () => (
         </p>
 
         <p>
-            Our roofers started on it in the winter, and our last crew wrapped up in November
-            2026. Here&rsquo;s how it went, including the parts that didn&rsquo;t go exactly to
+            Our roofers started on it in the winter, and our metal crew put the last panels on
+            the front canopy in December 2026. Here&rsquo;s how it went, including the parts that didn&rsquo;t go exactly to
             plan.
         </p>
 
@@ -118,6 +118,12 @@ const FireAndIceArenaPost = () => (
             and on September 21 the last of the EIFS color went on the arena.
         </p>
 
+        <p>
+            The canopy had one more chapter. Once the steel was ready, our metal crew came back
+            in December to finish it: flush wall panels on the face, soffit panels underneath,
+            and standing seam on the walls and the roof. The last of it went on December 15.
+        </p>
+
         <figure className={styles.figure}>
             <img
                 src={fiaFront}
@@ -172,7 +178,7 @@ const FireAndIceArenaPost = () => (
         <h3>When was the work done?</h3>
         <p>
             Canyon State started on the roof in the winter of 2026, finished the EIFS color on
-            September 21, 2026, and wrapped up our last work on the building in November 2026.
+            September 21, 2026, and finished the metal panels on the front canopy on December 15, 2026.
         </p>
 
         <h3>Does Canyon State work in Phoenix?</h3>
