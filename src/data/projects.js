@@ -117,6 +117,9 @@ import highDesertHyundai1 from '../assets/portfolio/commercial/High Desert Hyund
 import highDesertHyundai2 from '../assets/portfolio/commercial/High Desert Hyundai_Kingman AZ_2.webp';
 import highDesertHyundai3 from '../assets/portfolio/commercial/High Desert Hyundai_Kingman AZ_3.webp';
 import highDesertHyundai4 from '../assets/portfolio/commercial/High Desert Hyundai_Kingman AZ_4.webp';
+import fireAndIceArena1 from '../assets/portfolio/commercial/Fire and Ice Arena_Phoenix AZ.webp';
+import fireAndIceArena2 from '../assets/portfolio/commercial/Fire and Ice Arena_Phoenix AZ_2.webp';
+import fireAndIceArena3 from '../assets/portfolio/commercial/Fire and Ice Arena_Phoenix AZ_3.webp';
 import jimmyJohnsKingman2 from '../assets/portfolio/commercial/Jimmy Johns_Kingman AZ.webp';
 import medicalSuitesKingman from '../assets/portfolio/commercial/Medical Suites_Kingman AZ.webp';
 import mohaveCountyReachOut from '../assets/portfolio/commercial/Mohave County Reach Out_Kingman AZ.webp';
@@ -224,6 +227,24 @@ export const commercialProjects = [
       { src: highDesertHyundai2, caption: "The glass showroom and the service wing, where our EIFS, roofing and HVAC crews all worked." },
       { src: highDesertHyundai3, caption: "From straight overhead: the white TPO roof over the whole building, with the rooftop units and exhaust fans our HVAC crew set." },
       { src: highDesertHyundai4, caption: "From the back: the showroom, the service bays and the big shop building, all under the new white roof." },
+    ],
+  },
+  {
+    id: 'fire-and-ice-arena-phoenix',
+    name: 'Fire & Ice Arena',
+    location: 'Phoenix, AZ',
+    category: 'hospitality',
+    trade: 'Multi-Trade',
+    src: fireAndIceArena1,
+    // Keep the arena, not the foreground, in frame on wide screens.
+    heroPosition: 'center 45%',
+    featured: true,
+    seoDescription: 'Canyon State built the TPO roof, the EIFS, the weatherproofing, the stucco and stone prep and the metal coping and soffits on the new Fire & Ice Arena in North Phoenix, for Canyon Building & Design.',
+    blurb: "The new Fire & Ice Arena on Bronco Butte Trail in North Phoenix is hard to miss, and our crews built the outside of it. Canyon Building & Design brought us in for the roof and the walls: a TPO roof over insulation, the weatherproofing that goes on before anything else, the insulated EIFS in teal, yellow, blue and tan, the foam, lath and scratch coat that get the walls ready for stone, and the metal coping, soffits and vents that finish the edges.\n\nOn a building this size, the roof and the walls meet at a lot of corners. With one team on both, nobody had to wait on somebody else's crew to tie them together. When the builder's original plan for flashing the ground-floor windows didn't work, our stucco crew finished the bottom of every one of them instead. When the steel canopy out front wasn't ready, we worked around it and came back for it. And while they were at it, the same crew handled the stucco at the hotel next door.",
+    gallery: [
+      { src: fireAndIceArena1, caption: "The Fire & Ice Arena in North Phoenix, with the mountains behind it and the hotel going up next door. This was taken in August, while our crews were still finishing the front." },
+      { src: fireAndIceArena2, caption: "The arena and its parking lot from above. Our crews built the roof, the colorful EIFS walls and the metal coping that caps the parapets." },
+      { src: fireAndIceArena3, caption: "A closer look at the front. The teal, blue and yellow walls are insulated EIFS over a weatherproofing layer, built to keep Phoenix heat outside and the ice inside." },
     ],
   },
   { id: 'spirit-mountain-casino', name: 'Spirit Mountain Casino', location: 'Fort Mohave, AZ', category: 'hospitality', trade: 'Roofing', src: spiritMountainCasino },
