@@ -63,6 +63,9 @@ const BlogPost = () => {
                 description={post.seoDescription || post.excerpt}
                 canonical={`https://canyonstateaz.com/blog/${post.slug}`}
                 image={post.heroImage}
+                type="article"
+                publishedTime={post.date}
+                modifiedTime={post.dateModified || post.date}
             />
 
             {/* JSON-LD article schema for SEO — article-specific signals
@@ -132,6 +135,12 @@ const BlogPost = () => {
                         <span>{post.author}</span>
                         <span className={styles.metaDot}>·</span>
                         <span>{formatDate(post.date)}</span>
+                        {post.dateModified && post.dateModified !== post.date && (
+                            <>
+                                <span className={styles.metaDot}>·</span>
+                                <span>Updated {formatDate(post.dateModified)}</span>
+                            </>
+                        )}
                         <span className={styles.metaDot}>·</span>
                         <span>{post.readingTime}</span>
                     </div>
