@@ -10,6 +10,7 @@ import QuoteCTA from '../components/ui/QuoteCTA';
 import SEO from '../components/common/SEO';
 import { LOBBY_VIDEO_URL, LOBBY_VIDEO_MOBILE_URL, IS_YOUTUBE } from '../constants/media';
 import TestimonialsSection from '../components/ui/TestimonialsSection';
+import QuickAnswers from '../components/ui/QuickAnswers';
 
 const Home = () => {
     return (
@@ -42,6 +43,8 @@ const Home = () => {
             <SafetyStats />
 
             <TestimonialsSection />
+
+            <QuickAnswers />
 
             <SocialSection />
 

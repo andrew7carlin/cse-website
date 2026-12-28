@@ -77,6 +77,17 @@ export const tradeContent = {
       'Most construction problems start at the seams between trades, where one subcontractor hands off to the next and nobody owns the gap. Canyon State closes those seams by self-performing roofing, stucco, metals, and more in house, then coordinating the remaining trades with the same accountability. You get one schedule, one point of contact, and one team that answers for the result. No three layers of subcontractors, no finger-pointing when something goes sideways, and no surprises on the budget. That is the difference between managing a project and simply administering one.',
     process:
       'As your general contractor, Canyon State runs preconstruction before the schedule is ever set: we pressure-test the budget, flag long-lead items, and value-engineer where it helps without cutting corners that matter. During the build we coordinate every trade against one master schedule, hold weekly accountability, and keep you informed instead of surprised. At closeout we run the punch list to zero and hand over a building that is genuinely finished, not just substantially complete.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What does Canyon State do as a general contractor?',
+        a: 'We manage every phase of a project, from preconstruction through closeout: budgeting and value engineering, trade coordination and scheduling, quality control and inspections, and the final punch list. We run new construction, full renovations, and tenant improvements.',
+      },
+      {
+        q: 'Why use Canyon State as your general contractor?',
+        a: 'We self-perform roofing, stucco, metals, and more in house, then coordinate the remaining trades with the same accountability. You get one schedule, one point of contact, and one team that answers for the result.',
+      },
+    ],
   },
   hvac: {
     scope:
@@ -105,6 +116,17 @@ export const tradeContent = {
       'Plumbing is hidden until it fails, and when it fails it does expensive damage. The fix is not glamorous, it is disciplined: correct materials, proper slope, tested joints, and clean rough-in that the inspector passes the first time. Canyon State self-performs plumbing as part of a coordinated build rather than as an afterthought bolted on at the end, so the system is laid out around the structure instead of fought into it. No shortcuts behind the wall, no callbacks for a leak that should never have happened.',
     process:
       'Canyon State plumbing is laid out around the structure from the start, so the system is built right rather than forced into place at the end. We use correct materials, set proper slope, pressure-test the joints, and rough in clean so the inspection passes the first time. On finish, fixtures are set level and sealed, and we walk the system with you. On repairs and repipes, we find the actual cause instead of chasing the symptom and patching it twice.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'Where does Canyon State do plumbing work?',
+        a: 'Arizona, Nevada, Utah, Colorado, and New Mexico, from our Kingman, AZ headquarters.',
+      },
+      {
+        q: 'Who does the plumbing work?',
+        a: 'Our own crews. Plumbing is one of the 12 trades we perform ourselves.',
+      },
+    ],
   },
   'res-const': {
     scope:
@@ -113,6 +135,17 @@ export const tradeContent = {
       'A house is the most personal thing most people will ever build, and it deserves a builder who treats the details that way. Canyon State brings commercial-grade process to residential work without losing the craftsmanship a home needs. Self-performing the major trades means tighter schedules, fewer handoff errors, and a single team that stands behind the whole house rather than just its piece of it. Whether it is a custom home on a view lot or a multi-family community on a draw schedule, you get the same standards and the same straight answers.',
     process:
       'Building a home with Canyon State starts with listening, then planning the work so the trades flow in the right order and the schedule holds. Because we self-perform the roof, stucco, and metals, those critical milestones are ours to hit, not someone else’s to miss. We hold the same finish standards on a detail nobody will see as on the ones everybody will, and we walk the finished home with you to make sure it is right before you move in.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What kinds of residential projects does Canyon State build?',
+        a: 'Custom homes, major additions, whole-house renovations, kitchen and bath remodels, ADUs, and multi-family communities, both ground-up and inside existing homes.',
+      },
+      {
+        q: 'Who builds the roof, stucco, and metals on my home?',
+        a: 'Canyon State\'s own crews. We self-perform the roof, the stucco, and the metals, so those milestones don\'t wait on separate specialty subcontractors.',
+      },
+    ],
   },
   'com-const': {
     scope:
@@ -121,6 +154,17 @@ export const tradeContent = {
       'Commercial work lives and dies by the schedule, and the schedule lives and dies on the trades that everyone else has to wait for. Canyon State self-performs exactly those trades, so we are not bidding your timeline on a subcontractor we have never met. Tight budgets, aggressive deadlines, and demanding tenants are the normal operating environment, not the exception. One team that owns the envelope and coordinates the rest means fewer delays, fewer change orders born of miscommunication, and a building that opens when you said it would.',
     process:
       'On commercial work, Canyon State front-loads the planning so the open date is protected. We sequence the envelope to dry the building in early, coordinate inspections so they do not stall the trades, and keep materials staged inside the market so a delivery delay never becomes a schedule delay. Whether it is a tenant improvement on a tight turn or a ground-up build, we manage the critical path actively and flag risks before they cost you time or money.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What commercial projects does Canyon State build?',
+        a: 'Retail and restaurant build-outs, hospitality, medical and dealership facilities, office, and light industrial, both ground-up construction and tenant improvements, including fast-track schedules.',
+      },
+      {
+        q: 'How does Canyon State keep a commercial project on schedule?',
+        a: 'We self-perform the building envelope, including roofing, stucco, and metals, so we can dry the building in early and keep the critical path in our own hands.',
+      },
+    ],
   },
   metals: {
     scope:
@@ -129,6 +173,17 @@ export const tradeContent = {
       'Architectural metal is unforgiving: it is the most visible part of the envelope and the part where a sloppy flashing both looks wrong and leaks. Canyon State self-performs metals alongside roofing, which means the standing seam, the coping, and the membrane are coordinated by one team that understands how they have to work together. We bring the fabrication capability, the equipment, and the experienced applicators that complex panel work demands. Sharp lines, tight reveals, and flashings detailed to survive UV and thermal movement, not just to pass a glance from the ground.',
     process:
       'Custom metal work begins in fabrication, where the profiles, reveals, and flashings are built to the drawings before anything reaches the roof or wall. Canyon State rolls long panels on site when a job calls for it, and our experienced applicators handle the demanding installations that separate clean architectural metal from sloppy. We coordinate every termination with the roofing and stucco scopes so the envelope works as one system, then inspect the finished metal for the lines and the watertightness it has to deliver.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What metal work does Canyon State install?',
+        a: 'Architectural sheet metal: standing-seam roof and wall panels, flush and reveal panel systems, coping and cap metal, fascia and trim, sunshades, canopies, and custom flashings.',
+      },
+      {
+        q: 'Can Canyon State make custom metal profiles?',
+        a: 'Yes. We build custom profiles to match the architect\'s design, and we roll long continuous panels on site when a job calls for it.',
+      },
+    ],
   },
   masonry: {
     scope:
@@ -137,6 +192,17 @@ export const tradeContent = {
       'Masonry is as much craft as trade. A block wall that is plumb, coursed, and properly reinforced is the difference between a structure that lasts generations and one that cracks and leans. Canyon State approaches every unit with that long-view discipline, and because we self-perform the surrounding envelope we make sure the masonry integrates with the waterproofing instead of fighting it. Precision in the layout, the right reinforcement and grout, and clean joints that read as intentional: that is masonry built with pride and built to last.',
     process:
       'A Canyon State masonry job is laid out before the first unit is set: we confirm coursing, reinforcement, and control-joint locations so the wall is plumb, strong, and built to move without cracking. Our masons grout and reinforce to spec, tool the joints clean, and coordinate flashings and weeps with the rest of the envelope so water gets out where it should. The finished wall is built to stand straight and true for decades, not just to pass a glance from the curb.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What masonry work does Canyon State do?',
+        a: 'Brick, structural and decorative block, stone and manufactured-stone veneer, CMU walls, retaining walls, pavers and hardscape, and restoration work like tuckpointing and patching.',
+      },
+      {
+        q: 'Who does the masonry work?',
+        a: 'Canyon State\'s own masons. We self-perform masonry and coordinate it with the rest of the envelope so flashings, weeps, and control joints do their job.',
+      },
+    ],
   },
   fencing: {
     scope:
@@ -145,6 +211,17 @@ export const tradeContent = {
       'Good fences make good neighbors, and they make secure job sites, finished developments, and private backyards. The difference between a fence that lasts and one that leans is in the parts you do not see: footing depth, post setting, and proper hardware. Canyon State does fencing the way we do everything else, clean and fast without skipping the fundamentals. As a multi-trade contractor we can fold fencing into a larger site package or handle it as a standalone, and either way you get one accountable crew rather than the cheapest bid that disappears after install.',
     process:
       'Canyon State sets fence the way it should be set: footings to the right depth, posts plumb and aligned, and hardware rated for the job rather than the cheapest option on the shelf. We confirm property lines, setbacks, and local code before we dig, and we hang gates and operators so they still swing true years later. Commercial perimeter or backyard privacy, the install is clean, fast, and built to stay standing through desert wind and soil movement.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What types of fencing does Canyon State install?',
+        a: 'Chain link, ornamental wrought iron, wood and vinyl privacy fence, decorative and security fencing, pool enclosures, and commercial perimeter systems, plus gates and gate operators.',
+      },
+      {
+        q: 'Do you install both commercial and residential fencing?',
+        a: 'Yes. We can fold fencing into a larger site package or handle it as a standalone job.',
+      },
+    ],
   },
   gutters: {
     scope:
@@ -153,6 +230,17 @@ export const tradeContent = {
       'A gutter is simple until it leaks, overflows, or pulls away from the fascia, and then it is a water-intrusion problem dressed up as a small one. Rolling seamless gutters on site removes the joints that fail and lets us fit the building exactly. Because Canyon State also installs the roof and the metal trim, the gutter is integrated with the drip edge and the flashing instead of caulked on at the end by a separate crew. No seams, no leaks, no headaches, just clean water management that works through monsoon season.',
     process:
       'Because we roll seamless gutters on site, every run is custom-fit to the building instead of pieced together from stock lengths. Canyon State sets the pitch so water actually moves to the downspouts, ties the system into the drip edge and flashing our roofing crews already installed, and adds guards and drainage where the building needs them. The result is integrated water management with no joints to fail, sized and detailed to handle a real monsoon downpour.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What gutter work does Canyon State do?',
+        a: 'We roll seamless aluminum gutters on site, custom-fit to each building, and install downspouts, gutter guards, fascia and soffit, drip edge, and drainage.',
+      },
+      {
+        q: 'Why seamless gutters?',
+        a: 'Rolling gutters on site removes the joints that fail and lets us fit the building exactly, so there are no seams to leak.',
+      },
+    ],
   },
   'land-dev': {
     scope:
@@ -161,5 +249,16 @@ export const tradeContent = {
       'Everything built on a site inherits the quality of the work done before the foundation. Bad grading and drainage do not announce themselves until the first big storm, and by then they are expensive to fix. Canyon State treats land development as the foundation of the whole project, not as throwaway dirt work, and because we also build vertically we understand what the site has to deliver for the structure on top of it. Get the dirt, the drainage, and the utilities right, and every trade that follows has a better place to start.',
     process:
       'Site work with Canyon State starts with the grades and the drainage, because everything built later inherits them. We move dirt to plan, set underground utilities, and build in the drainage and erosion control the site needs before the first storm tests it. We coordinate the early work with the vertical construction that follows so pads are ready and access is clear when the building crews arrive. Get the foundation of the site right, and every trade after has a better place to start.',
+    // Short Q&A block (AEO). Built only from facts already on this page.
+    faq: [
+      {
+        q: 'What land development work does Canyon State do?',
+        a: 'Site grading and rough grading, excavation, underground utilities, drainage and erosion control, demolition, retaining walls, pad preparation, and site access.',
+      },
+      {
+        q: 'Does Canyon State handle full developments or single pads?',
+        a: 'Both. From a single pad to a full development, we grade, drain, and service the site the way the project needs, then coordinate it with the vertical construction that follows.',
+      },
+    ],
   },
 };

@@ -1,0 +1,39 @@
+.section {
+    padding: var(--spacing-lg) 0;
+    background: var(--color-bg-alt);
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+@media (min-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.item {
+    border-top: 2px solid var(--color-copper);
+    padding-top: var(--spacing-sm);
+}
+
+.question {
+    margin-bottom: var(--spacing-xs);
+}
+
+.answer {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-normal);
+    margin: 0;
+}

@@ -11,13 +11,19 @@ import { useLocation } from 'react-router-dom';
  * @param {string} props.canonical - Canonical URL (optional — auto-derived from current route if omitted)
  * @param {string} props.image - OG image path (relative to site root)
  * @param {boolean} props.noindex - When true, adds <meta name="robots" content="noindex"> so the page is excluded from search indexes (use for /thank-you, /preview, etc.)
+ * @param {string} props.type - Open Graph type: 'website' (default) or 'article' for blog posts
+ * @param {string} props.publishedTime - ISO date the article was published (articles only)
+ * @param {string} props.modifiedTime - ISO date of the article's last real edit (articles only)
  */
 const SEO = ({
     title = 'Canyon State Enterprises',
     description = 'Arizona\'s trusted multi-trade construction company. Roofing, stucco, HVAC, plumbing, and more across the Southwest.',
     canonical,
     image = '/og-image.jpg',
-    noindex = false
+    noindex = false,
+    type = 'website',
+    publishedTime,
+    modifiedTime
 }) => {
     const location = useLocation();
     const siteUrl = 'https://canyonstateaz.com';
@@ -40,7 +46,13 @@ const SEO = ({
             <meta name="title" content={fullTitle} />
             <meta name="description" content={description} />
 
-            <meta property="og:type" content="website" />
+            <meta property="og:type" content={type} />
+            {type === 'article' && publishedTime && (
+                <meta property="article:published_time" content={publishedTime} />
+            )}
+            {type === 'article' && modifiedTime && (
+                <meta property="article:modified_time" content={modifiedTime} />
+            )}
             <meta property="og:url" content={resolvedCanonical} />
             <meta property="og:title" content={fullTitle} />
             <meta property="og:description" content={description} />

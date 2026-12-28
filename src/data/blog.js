@@ -36,9 +36,9 @@ export const posts = [
     {
         slug: 'high-desert-hyundai-kingman',
         title: "The New High Desert Hyundai in Kingman Is Done. Here's How We Built It.",
-        seoTitle: 'How We Built High Desert Hyundai in Kingman',
+        seoTitle: 'How We Built High Desert Hyundai in Kingman | Canyon State',
         seoDescription:
-            "The new High Desert Hyundai on Stockton Hill Road in Kingman is finished. Here's how Canyon State built the EIFS, the roof, the heating and air and more, and how we handled the curveballs.",
+            'How Canyon State built the EIFS, roof, and heating and air on the new High Desert Hyundai on Stockton Hill Road in Kingman.',
         excerpt:
             "The new High Desert Hyundai on Stockton Hill Road in Kingman is done, and our crews built a big part of it. Five trades, one team. Here's how it went, the good parts and the curveballs too.",
         date: '2026-11-17',

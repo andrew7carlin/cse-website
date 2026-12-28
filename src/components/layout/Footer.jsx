@@ -84,7 +84,7 @@ const Footer = () => {
                         <span className={styles.legalDivider}>|</span>
                         <Link to="/terms" className={styles.legalLink}>Terms of Service</Link>
                         <span className={styles.legalDivider}>|</span>
-                        <span>ROC #353683 | Bonded &amp; Insured</span>
+                        <span>ROC #353683 | HVAC: Canyon State Heating &amp; Cooling, ROC 328713 | Bonded &amp; Insured</span>
                     </div>
                 </div>
             </div>
