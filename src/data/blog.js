@@ -158,7 +158,7 @@ export const posts = [
     },
     {
         slug: 'building-bettys-village-north-opportunity-village',
-        title: "Building Betty's Village North: 30 Buildings, 18 Months, and the Most Worthwhile Job We've Done This Year",
+        title: "Building Betty's Village North: 25 Buildings, 24 Months, and the Most Worthwhile Job We've Done This Year",
         // Concise SEO title/description for <head> meta (the full headline +
         // excerpt above are too long for meta tags). seoTitle keeps the
         // brand suffix room (SEO.jsx appends " | Canyon State Enterprises").

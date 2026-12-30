@@ -11,7 +11,7 @@ const categories = [
         questions: [
             {
                 q: 'What types of projects does Canyon State Enterprises handle?',
-                a: 'We handle commercial, industrial, and high-end residential construction. Our portfolio spans retail buildouts, tenant improvements, ground-up commercial construction, HOA neighborhoods, custom homes, and large-scale industrial facilities, all self-performed across 12+ trades.',
+                a: 'We handle commercial, industrial, and high-end residential construction. Our portfolio spans retail buildouts, tenant improvements, ground-up commercial construction, HOA neighborhoods, custom homes, and large-scale industrial facilities, all self-performed across 12 trades.',
             },
             {
                 q: 'How long has Canyon State Enterprises been in business?',
@@ -19,7 +19,7 @@ const categories = [
             },
             {
                 q: 'Are you licensed and insured?',
-                a: 'Yes. We hold Arizona ROC license #353683, plus ROC 328713 for HVAC through Canyon State Heating & Cooling, and carry specific licenses for all trades we self-perform. We are fully bonded and insured with comprehensive general liability and workers\' compensation coverage.',
+                a: 'Yes. We hold Arizona ROC license #353683, plus ROC 328713 for HVAC through Canyon State Heating & Cooling, and carry specific licenses for all trades we self-perform. In Nevada, Canyon State Roofing and Stucco LLC holds NV Lic. #0092173 for roofing and siding and #0092174 for stucco. We are fully bonded and insured with comprehensive general liability and workers\' compensation coverage.',
             },
             {
                 q: 'Do you serve both residential and commercial clients?',
