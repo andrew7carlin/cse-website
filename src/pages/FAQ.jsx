@@ -19,7 +19,7 @@ const categories = [
             },
             {
                 q: 'Are you licensed and insured?',
-                a: 'Yes. We hold Arizona ROC license #353683 and carry specific licenses for all trades we self-perform. We are fully bonded and insured with comprehensive general liability and workers\' compensation coverage.',
+                a: 'Yes. We hold Arizona ROC license #353683, plus ROC 328713 for HVAC through Canyon State Heating & Cooling, and carry specific licenses for all trades we self-perform. We are fully bonded and insured with comprehensive general liability and workers\' compensation coverage.',
             },
             {
                 q: 'Do you serve both residential and commercial clients?',

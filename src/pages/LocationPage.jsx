@@ -42,7 +42,7 @@ const buildLocationFaq = (loc) => [
   },
   {
     q: `How do I get a free estimate in ${loc.city}?`,
-    a: `Call ${loc.phone} or send a request through our Contact form, and our ${loc.city} team will follow up.`,
+    a: `Call ${loc.phone} or send a request through our Contact form, and our ${loc.city} team will follow up within one business day.`,
   },
 ];
 
