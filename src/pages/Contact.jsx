@@ -46,6 +46,7 @@ const Contact = () => {
                     Kingman headquarters at <a href="tel:9287579003" style={{ color: 'var(--color-copper)', textDecoration: 'underline' }}>(928) 757-9003</a>,
                     Phoenix at <a href="tel:6025276050" style={{ color: 'var(--color-copper)', textDecoration: 'underline' }}>(602) 527-6050</a>, or
                     our Nevada office at <a href="tel:7026592819" style={{ color: 'var(--color-copper)', textDecoration: 'underline' }}>(702) 659-2819</a>.
+                    Our team is available Monday through Friday, 7 AM to 5 PM Arizona time.
                 </p>
 
                 <h2 className="text-h2" style={{ marginBottom: '2rem' }}>Service Areas</h2>

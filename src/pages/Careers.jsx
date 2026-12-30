@@ -127,7 +127,7 @@ const Careers = () => {
                     </div>
                     <div>
                         <div className={styles.statValue}>5</div>
-                        <div className={styles.statLabel}>Offices · 4 States</div>
+                        <div className={styles.statLabel}>Offices · Serving 5 States</div>
                     </div>
                     <div>
                         <div className={styles.statValue}>2001</div>

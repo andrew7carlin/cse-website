@@ -166,7 +166,7 @@ const BettysVillageNorthPost = () => (
         <h3>The scaffolding crunch</h3>
 
         <p>
-            Thirty buildings going up simultaneously on a tight schedule means scaffolding
+            Twenty-five buildings going up simultaneously on a tight schedule means scaffolding
             becomes the bottleneck. Most stucco contractors rent, which means you&rsquo;re
             waiting on someone else&rsquo;s truck, someone else&rsquo;s scheduler, and someone else&rsquo;s
             priorities. We made the deliberate choice years ago to own ours. That decision
@@ -217,7 +217,7 @@ const BettysVillageNorthPost = () => (
             </figcaption>
         </figure>
 
-        <h3>Coordinating thirty active buildings at once</h3>
+        <h3>Coordinating twenty-five active buildings at once</h3>
 
         <p>
             Trade congestion is the silent killer on a project like this. When you&rsquo;ve got

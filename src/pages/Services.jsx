@@ -69,7 +69,7 @@ const Services = () => {
                 <p style={{ marginBottom: '1.5rem', lineHeight: 1.7 }}>
                     Most contractors sell you a trade and then broker the rest of the
                     work to whoever bids cheapest that week. Canyon State is different:
-                    we self-perform more than a dozen trades in house, from roofing,
+                    we self-perform 12 trades in house, from roofing,
                     stucco, and specialty metals to HVAC, plumbing, masonry, fencing,
                     and full general contracting. That means one crew structure, one
                     schedule, and one accountable team across the whole project, instead

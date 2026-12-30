@@ -10,7 +10,7 @@ const faq = [
     },
     {
         q: 'Is Canyon State licensed?',
-        a: 'Yes. Arizona ROC #353683, and ROC 328713 for HVAC through Canyon State Heating & Cooling. We are bonded and insured.',
+        a: 'Yes. Arizona ROC #353683, and ROC 328713 for HVAC through Canyon State Heating & Cooling. In Nevada, Canyon State Roofing and Stucco LLC holds NV Lic. #0092173 for roofing and siding and #0092174 for stucco. We are bonded and insured.',
     },
 ];
 

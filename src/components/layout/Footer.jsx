@@ -21,7 +21,7 @@ const Footer = () => {
                             decoding="async"
                         />
                         <p className={styles.tagline}>
-                            Building the future of the west coast with extensive experience across commercial, residential, and industrial sectors.
+                            Building the future of the Southwest with extensive experience across commercial, residential, and industrial sectors.
                         </p>
                     </div>
 
@@ -84,7 +84,7 @@ const Footer = () => {
                         <span className={styles.legalDivider}>|</span>
                         <Link to="/terms" className={styles.legalLink}>Terms of Service</Link>
                         <span className={styles.legalDivider}>|</span>
-                        <span>ROC #353683 | HVAC: Canyon State Heating &amp; Cooling, ROC 328713 | Bonded &amp; Insured</span>
+                        <span>ROC #353683 | HVAC: Canyon State Heating &amp; Cooling, ROC 328713 | Nevada: Canyon State Roofing and Stucco LLC, NV Lic. #0092173 and #0092174 | Bonded &amp; Insured</span>
                     </div>
                 </div>
             </div>
